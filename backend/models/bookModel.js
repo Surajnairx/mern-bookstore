@@ -14,7 +14,10 @@ const bookSchema = mongoose.Schema(
             type: String,
             required: true,
         },
-        timestamps: true
+        timestamp: {
+            type: Date,
+            default: Date.now,
+        },
 
     }
 )
