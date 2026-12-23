@@ -1,13 +1,31 @@
 import express from "express";
 import mongoose from "mongoose";
+import {Book} from "./models/bookModel.js";
 import { PORT, MONGODB_URL } from "./config.js";
 
 const app = express();
+
+app.use(express.json()); 
 
 app.get("/", (req, res) => {
     res.status(234).send("Hello World!");
 });
 
+app.post("/books", async (req, res) => {
+    try {
+        if (!req.body || !req.body.title || !req.body.author || !req.body.publishYear) {
+            return res.status(400).send({ error: "Missing required fields" });
+        }
+
+        const { title, author, publishYear } = req.body;
+        const book = await Book.create({ title, author, publishYear });
+        res.status(201).json(book);
+        
+    } catch (error) {
+        console.error("Error creating book:", error);
+        res.status(500).send({ error: "Internal Server Error" });
+    }
+});
 
 mongoose.connect(MONGODB_URL).then(() => {
     console.log("Connected to MongoDB");
