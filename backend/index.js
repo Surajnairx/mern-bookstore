@@ -30,13 +30,31 @@ app.post("/books", async (req, res) => {
 app.get("/books", async (req, res) => {
     try {
         const books = await Book.find();
-        res.status(200).json(books);
+        res.status(200).json({
+            count: books.length,
+            books: books
+        });
     } catch (error) {
         console.error("Error fetching books:", error);
         res.status(500).send({ error: "Internal Server Error" });
     }
 });
 
+
+app.get("/books/:id", async (req, res) => {
+
+    const {id} = req.params;
+    try {
+        const book = await Book.findById(id);
+        if (!book) {
+            return res.status(404).send({ error: "Book not found" });
+        }
+        res.status(200).json(book);
+    } catch (error) {
+        console.error("Error fetching book:", error);
+        res.status(500).send({ error: "Internal Server Error" });
+    }
+});
 
 
 mongoose.connect(MONGODB_URL).then(() => {
