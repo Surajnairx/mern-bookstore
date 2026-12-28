@@ -1,11 +1,14 @@
 import express from "express";
 import mongoose from "mongoose";
 import router from "./routes/bookRoutes.js";
+import cors from "cors";
 import { PORT, MONGODB_URL } from "./config.js";
 
 const app = express();
 
 app.use(express.json()); 
+
+app.use(cors());
 
 app.get("/", (req, res) => {
     res.status(234).send("Hello World!");
