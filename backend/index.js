@@ -42,7 +42,7 @@ app.get("/books", async (req, res) => {
 
 
 app.get("/books/:id", async (req, res) => {
-
+ 
     const {id} = req.params;
     try {
         const book = await Book.findById(id);
@@ -52,6 +52,43 @@ app.get("/books/:id", async (req, res) => {
         res.status(200).json(book);
     } catch (error) {
         console.error("Error fetching book:", error);
+        res.status(500).send({ error: "Internal Server Error" });
+    }
+});
+
+app.put("/books/:id", async (req, res) => {
+    try{
+        if (!req.body || !req.body.title || !req.body.author || !req.body.publishYear) {
+            return res.status(400).send({ error: "Missing required fields" });
+        } 
+        const {id} = req.params;
+
+        const result = await Book.findByIdAndUpdate(id, req.body, { new: true });
+
+        if (!result) {
+            return res.status(404).send({ error: "Book not found" });
+        }
+
+        return res.status(200).json("Book updated successfully");
+    }
+    catch (error) {
+        console.error("Error updating book:", error);
+        res.status(500).send({ error: "Internal Server Error" });
+    }
+});
+
+app.delete("/books/:id", async (req, res) => {
+    try {
+        const {id} = req.params;
+        const result = await Book.findByIdAndDelete(id);
+
+        if (!result) {
+            return res.status(404).send({ error: "Book not found" });
+        }
+
+        return res.status(200).json("Book deleted successfully");
+    } catch (error) {
+        console.error("Error deleting book:", error);
         res.status(500).send({ error: "Internal Server Error" });
     }
 });
