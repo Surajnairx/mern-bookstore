@@ -6,21 +6,24 @@ import { PORT, MONGODB_URI } from "./config.js";
 
 const app = express();
 
-app.use(express.json()); 
-
+app.use(express.json());
 app.use(cors());
 
 app.get("/", (req, res) => {
-    res.status(234).send("Hello World!");
+    res.status(200).send("Hello World!");
 });
 
 app.use(router);
 
-mongoose.connect(MONGODB_URI).then(() => {
-    console.log("Connected to MongoDB");
-    app.listen(PORT, () => {
-        console.log(`Server is running on port ${PORT}`);
+mongoose.connect(MONGODB_URI)
+    .then(() => {
+        console.log("Connected to MongoDB");
+
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
+    })
+    .catch((error) => {
+        console.error("Error connecting to MongoDB:", error);
+        process.exit(1);
     });
-}).catch((error) => {
-    console.error("Error connecting to MongoDB:", error);
-});
