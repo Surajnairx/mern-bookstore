@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import router from "./routes/bookRoutes.js";
 import cors from "cors";
-import { PORT, MONGODB_URL } from "./config.js";
+import { PORT, MONGODB_URI } from "./config.js";
 
 const app = express();
 
@@ -16,7 +16,7 @@ app.get("/", (req, res) => {
 
 app.use(router);
 
-mongoose.connect(MONGODB_URL).then(() => {
+mongoose.connect(MONGODB_URI).then(() => {
     console.log("Connected to MongoDB");
     app.listen(PORT, () => {
         console.log(`Server is running on port ${PORT}`);
