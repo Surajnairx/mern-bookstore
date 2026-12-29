@@ -12,7 +12,7 @@ const DeleteBook = () => {
   const handleDeleteBook = () => {
     setIsLoading(true)
 
-    axios.delete(`http://localhost:3000/books/${id}`)
+    axios.delete(`${import.meta.env.VITE_API_URL}/${id}`)
       .then((response) => {
         console.log(response.data)
         navigate('/')

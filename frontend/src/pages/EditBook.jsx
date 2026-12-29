@@ -17,7 +17,7 @@ const EditBook = () => {
   useEffect(() => {
     setIsLoading(true)
 
-    axios.get(`http://localhost:3000/books/${id}`)
+    axios.get(`${import.meta.env.VITE_API_URL}/${id}`)
       .then((response) => {
         const { title, author, publishYear } = response.data
 
@@ -41,11 +41,10 @@ const EditBook = () => {
       title,
       author,
       publishYear: Number(publishYear)
-    }
-
+    } 
     setIsLoading(true)
 
-    axios.put(`http://localhost:3000/books/${id}`, data)
+    axios.put(`${import.meta.env.VITE_API_URL}/books/${id}`, data)
       .then((response) => {
         console.log(response.data)
         navigate('/')

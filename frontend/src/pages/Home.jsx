@@ -13,7 +13,7 @@ const Home = () => {
     useEffect(() => {
         setLoading(true)
 
-        axios.get('http://localhost:3000/books')
+        axios.get(`${import.meta.env.VITE_API_URL}`)
             .then((res) => {
                 console.log(res.data.books)
                 setBooks(res.data.books)

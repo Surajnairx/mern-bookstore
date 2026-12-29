@@ -21,7 +21,7 @@ const CreateBook = () => {
 
     setIsLoading(true)
 
-    axios.post('http://localhost:3000/books', data)
+    axios.post(`${import.meta.env.VITE_API_URL}`, data)
       .then((response) => {
         console.log(response.data)
         setIsLoading(false)
